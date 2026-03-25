@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Divzz | Portfolio</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/devicon.min.css">
+    
+    <style>
+        /* --- Konfigurasi Warna (CSS Variables) --- */
+        :root {
+            --primary: #2563eb;
+            --primary-light: #dbeafe;
+            --bg-body: #f8fafc;
+            --bg-card: #ffffff;
+            --text-main: #0f172a;
+            --text-muted: #64748b;
+            --nav-bg: rgba(255, 255, 255, 0.9);
+            --border: #e2e8f0;
+            --transition: all 0.3s ease;
+        }
+
+        /* --- Mode Gelap --- */
+        [data-theme="dark"] {
+            --bg-body: #020617;
+            --bg-card: #0f172a;
+            --text-main: #f1f5f9;
+            --text-muted: #94a3b8;
+            --nav-bg: rgba(15, 23, 42, 0.9);
+            --border: #1e293b;
+            --primary-light: #1e293b;
+        }
+
+        * {
+            margin: 0; padding: 0; box-sizing: border-box;
+            font-family: 'Inter', sans-serif;
+            scroll-behavior: smooth;
+            transition: background-color 0.3s ease, color 0.3s ease;
+        }
+
+        body {
+            background-color: var(--bg-body);
+            color: var(--text-main);
+            overflow-x: hidden;
+        }
+
+        /* --- Dark Mode Toggle Style --- */
+        .theme-toggle {
+            background: none;
+            border: 1px solid var(--border);
+            padding: 8px;
+            border-radius: 8px;
+            cursor: pointer;
+            color: var(--text-main);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+            transition: var(--transition);
+        }
+        .theme-toggle:hover { background: var(--primary-light); }
+
+        /* --- Navbar --- */
+        nav {
+            padding: 1rem 10%;
+            display: flex; justify-content: space-between; align-items: center;
+            background: var(--nav-bg);
+            position: sticky; top: 0; z-index: 1000;
+            backdrop-filter: blur(8px);
+            border-bottom: 1px solid var(--border);
+        }
+        .logo { font-weight: 700; font-size: 1.5rem; color: var(--primary); text-decoration: none; }
+        .nav-right { display: flex; align-items: center; gap: 2rem; }
+        .nav-links { list-style: none; display: flex; gap: 1.5rem; }
+        .nav-links a { text-decoration: none; color: var(--text-main); font-weight: 600; }
+
+        /* --- Hero --- */
+        .hero {
+            height: 70vh;
+            display: flex; flex-direction: column; justify-content: center; align-items: center;
+            text-align: center; padding: 0 10%;
+        }
+        .hero h1 { font-size: 3.5rem; margin-bottom: 1rem; }
+        .hero h1 span { color: var(--primary); }
+        .hero p { color: var(--text-muted); font-size: 1.2rem; max-width: 600px; margin-bottom: 2rem; }
+
+        .btn {
+            background: var(--primary); color: white;
+            padding: 0.8rem 2rem; border-radius: 50px;
+            text-decoration: none; font-weight: 600;
+            box-shadow: 0 4px 15px rgba(37, 99, 235, 0.2);
+        }
+
+        /* --- Skills --- */
+        .skills { padding: 80px 10%; text-align: center; }
+        .skills-grid {
+            display: grid; grid-template-columns: repeat(auto-fit, minmax(80px, 1fr));
+            gap: 2rem; margin-top: 3rem;
+        }
+        .skill-item i { font-size: 2.5rem; color: var(--text-muted); }
+        .skill-item:hover i { color: var(--primary); }
+        .skill-item span { display: block; margin-top: 0.5rem; font-size: 0.8rem; font-weight: 600; }
+
+        /* --- Projects --- */
+        .projects { padding: 80px 10%; }
+        .project-grid {
+            display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem; margin-top: 3rem;
+        }
+        .card {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 16px; padding: 2rem;
+            transition: var(--transition);
+        }
+        .card:hover { transform: translateY(-8px); border-color: var(--primary); }
+        .card h3 { margin: 1rem 0; }
+        .card p { color: var(--text-muted); font-size: 0.95rem; }
+
+        /* --- Reveal Animation --- */
+        .reveal { opacity: 0; transform: translateY(30px); transition: 0.6s ease-out; }
+        .reveal.active { opacity: 1; transform: translateY(0); }
+
+        footer { padding: 3rem; text-align: center; border-top: 1px solid var(--border); color: var(--text-muted); }
+
+        @media (max-width: 768px) {
+            .hero h1 { font-size: 2.5rem; }
+            .nav-links { display: none; }
+        }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <a href="#" class="logo">Divzz<span>.dev</span></a>
+        <div class="nav-right">
+            <ul class="nav-links">
+                <li><a href="#skills">Skills</a></li>
+                <li><a href="#projects">Proyek</a></li>
+                <li><a href="#contact">Kontak</a></li>
+            </ul>
+            <button class="theme-toggle" id="theme-btn" title="Ganti Tema">
+                <span id="theme-icon">🌙</span>
+            </button>
+        </div>
+    </nav>
+
+    <section class="hero">
+        <h1>Hi, I'm <span>Divzz</span>.</h1>
+        <p>Membangun aplikasi web dengan PHP, JavaScript, dan Python. Fokus pada fungsionalitas dan pengalaman pengguna.</p>
+        <a href="#projects" class="btn">Lihat Portofolio</a>
+    </section>
+
+    <section id="skills" class="skills reveal">
+        <h2>Keahlian</h2>
+        <div class="skills-grid">
+            <div class="skill-item"><i class="devicon-html5-plain"></i><span>HTML</span></div>
+            <div class="skill-item"><i class="devicon-css3-plain"></i><span>CSS</span></div>
+            <div class="skill-item"><i class="devicon-javascript-plain"></i><span>JS</span></div>
+            <div class="skill-item"><i class="devicon-php-plain"></i><span>PHP</span></div>
+            <div class="skill-item"><i class="devicon-mysql-plain"></i><span>MySQL</span></div>
+            <div class="skill-item"><i class="devicon-python-plain"></i><span>Python</span></div>
+        </div>
+    </section>
+
+    <section id="projects" class="projects">
+        <h2 style="text-align: center;" class="reveal">Proyek Pilihan</h2>
+        <div class="project-grid">
+            <div class="card reveal">
+                <h3>Sistem Kasir</h3>
+                <p>Manajemen stok barang dan laporan transaksi real-time dengan PHP & MySQL.</p>
+            </div>
+            <div class="card reveal">
+                <h3>Absensi QR</h3>
+                <p>Sistem pencatatan kehadiran otomatis menggunakan generator QR Code.</p>
+            </div>
+            <div class="card reveal">
+                <h3>Sistem Antrian</h3>
+                <p>web pengambilan antrian dengan mengandalkan sistem barcode dan scanner.</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="contact" class="contact reveal" style="padding: 100px 10%; text-align: center; border-top: 1px solid var(--border);">
+        <h2 style="font-size: 2.5rem; margin-bottom: 1rem;">Ayo Mulai Proyek!</h2>
+        <p style="color: var(--text-muted); max-width: 500px; margin: 0 auto 2.5rem;">
+            Saya selalu terbuka untuk diskusi mengenai pengembangan web atau kolaborasi tim.
+        </p>
+        
+        <a href="https://wa.me/6281818160724?text=Halo%20Divzz,%20saya%20tertarik%20dengan%20portofolio%20Anda." 
+           class="btn" 
+           target="_blank" 
+           style="display: inline-flex; align-items: center; gap: 10px;">
+           <i class="devicon-whatsapp-plain"></i> Hubungi via WhatsApp
+        </a>
+    </section>
+
+    <footer>
+        <p>&copy; 2026 Divzz • Developer</p>
+    </footer>
+
+    <script>
+        // --- LOGIKA DARK MODE ---
+        const themeBtn = document.getElementById('theme-btn');
+        const themeIcon = document.getElementById('theme-icon');
+        const currentTheme = localStorage.getItem('theme');
+
+        // Cek preferensi sebelumnya
+        if (currentTheme === 'dark') {
+            document.documentElement.setAttribute('data-theme', 'dark');
+            themeIcon.innerText = '☀️';
+        }
+
+        themeBtn.addEventListener('click', () => {
+            let theme = document.documentElement.getAttribute('data-theme');
+            if (theme === 'dark') {
+                document.documentElement.removeAttribute('data-theme');
+                localStorage.setItem('theme', 'light');
+                themeIcon.innerText = '🌙';
+            } else {
+                document.documentElement.setAttribute('data-theme', 'dark');
+                localStorage.setItem('theme', 'dark');
+                themeIcon.innerText = '☀️';
+            }
+        });
+
+        // --- LOGIKA SCROLL REVEAL ---
+        function reveal() {
+            var reveals = document.querySelectorAll(".reveal");
+            reveals.forEach(el => {
+                var windowHeight = window.innerHeight;
+                var elementTop = el.getBoundingClientRect().top;
+                if (elementTop < windowHeight - 100) {
+                    el.classList.add("active");
+                }
+            });
+        }
+        window.addEventListener("scroll", reveal);
+        reveal(); // Jalankan saat pertama kali buka
+    </script>
+</body>
+</html>
